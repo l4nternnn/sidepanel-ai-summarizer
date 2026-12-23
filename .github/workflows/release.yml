@@ -1,0 +1,35 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: 'pnpm'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm zip:edge
+      - run: pnpm zip:chrome
+      - name: Verify both browser archives
+        run: |
+          unzip -t .output/*-edge.zip
+          unzip -t .output/*-chrome.zip
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: .output/*.zip
+          fail_on_unmatched_files: true
+          generate_release_notes: true

@@ -1,0 +1,5 @@
+{
+  "extensionName": { "message": "AI Web Summarizer" },
+  "extensionDescription": { "message": "Summarize pages and YouTube or Bilibili subtitles with timestamps. Ask follow-up questions in the side panel using your own API key." },
+  "actionTitle": { "message": "Open the AI summary side panel" }
+}

@@ -1,0 +1,5 @@
+{
+  "extensionName": { "message": "AI 网页总结" },
+  "extensionDescription": { "message": "基于浏览器侧边栏的本地 BYOK AI 总结插件，支持网页正文、YouTube/B站字幕分段时间戳与页面追问。" },
+  "actionTitle": { "message": "打开 AI 总结侧边栏" }
+}

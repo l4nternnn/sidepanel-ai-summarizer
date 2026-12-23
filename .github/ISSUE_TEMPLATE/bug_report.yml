@@ -1,0 +1,46 @@
+name: 错误报告
+description: 报告可复现的功能异常或界面问题。
+title: "[错误] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请先搜索已有问题。不要公开 API Key、Cookie、私有网址、原文或备份文件。
+        安全漏洞请[私密报告](https://github.com/l4nternnn/sidepanel-ai-summarizer/security/advisories/new)。
+  - type: input
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 请填写扩展版本、浏览器及版本、操作系统和安装方式。
+      placeholder: 例如：0.1.0，Edge（完整版本号），Windows 11，加载解压后的发行包
+    validations:
+      required: true
+  - type: dropdown
+    id: protocol
+    attributes:
+      label: 涉及的模型协议
+      options:
+        - 无关或不确定
+        - OpenAI 兼容
+        - Anthropic 原生
+        - Gemini 原生
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+      description: 从打开页面开始描述操作。请使用公开示例或虚构文本，视频问题请注明分 P 和字幕轨道。
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期结果
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际结果
+      description: 可附脱敏后的错误提示或截图，请遮盖敏感信息。
+    validations:
+      required: true

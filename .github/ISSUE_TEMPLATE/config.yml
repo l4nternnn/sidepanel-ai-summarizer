@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 私密报告安全漏洞
+    url: https://github.com/l4nternnn/sidepanel-ai-summarizer/security/advisories/new
+    about: 涉及密钥、隐私泄露或越权访问的问题，请通过此入口私下报告。
